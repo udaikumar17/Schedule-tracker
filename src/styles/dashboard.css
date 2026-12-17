@@ -1,0 +1,241 @@
+/* Dashboard Statistics Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.progress-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.progress-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.progress-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.progress-card-label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.progress-card-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+}
+
+.progress-card-icon.blue {
+  background-color: var(--accent-blue-soft);
+  color: #60a5fa;
+}
+
+.progress-card-icon.green {
+  background-color: var(--status-green-soft);
+  color: #4ade80;
+}
+
+.progress-card-icon.grey {
+  background-color: var(--status-grey-soft);
+  color: var(--status-grey);
+}
+
+.progress-card-icon.red {
+  background-color: var(--status-red-soft);
+  color: #f87171;
+}
+
+.progress-card-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-card-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Contribution Heatmap */
+.heatmap-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+
+.heatmap-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.heatmap-grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.heatmap-cell {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  max-width: 44px;
+  justify-self: center;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+  position: relative;
+  padding: 0;
+}
+
+.heatmap-cell:hover,
+.heatmap-cell:focus-visible {
+  transform: scale(1.08);
+  border-color: rgba(255, 255, 255, 0.45);
+  outline: none;
+  z-index: 2;
+}
+
+.heatmap-cell.is-today {
+  box-shadow: 0 0 0 2px var(--accent-blue);
+}
+
+.heatmap-cell.level-none {
+  background-color: var(--heat-none);
+  border-color: var(--heat-none-border);
+}
+.heatmap-cell.level-0 {
+  background-color: var(--heat-0);
+}
+.heatmap-cell.level-1 {
+  background-color: var(--heat-1);
+}
+.heatmap-cell.level-2 {
+  background-color: var(--heat-2);
+}
+.heatmap-cell.level-3 {
+  background-color: var(--heat-3);
+}
+.heatmap-cell.level-4 {
+  background-color: var(--heat-4);
+}
+.heatmap-cell.level-5 {
+  background-color: var(--heat-5);
+}
+
+.heatmap-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.heatmap-legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-swatch {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.legend-swatch.level-none {
+  background-color: var(--heat-none);
+  border-color: var(--heat-none-border);
+}
+.legend-swatch.level-0 {
+  background-color: var(--heat-0);
+}
+.legend-swatch.level-1 {
+  background-color: var(--heat-1);
+}
+.legend-swatch.level-2 {
+  background-color: var(--heat-2);
+}
+.legend-swatch.level-3 {
+  background-color: var(--heat-3);
+}
+.legend-swatch.level-4 {
+  background-color: var(--heat-4);
+}
+.legend-swatch.level-5 {
+  background-color: var(--heat-5);
+}
+
+.heatmap-tooltip {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+  background-color: #0d1117;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  min-width: 210px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+  font-size: 0.78rem;
+}
+
+.heatmap-tooltip-date {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.heatmap-tooltip-rows {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px 14px;
+  color: var(--text-secondary);
+}
+
+.heatmap-tooltip-val {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .heatmap-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+  }
+}
